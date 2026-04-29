@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notes - ANSHUNIRA</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #f8fafc;
+    color: #1e293b;
+    text-align: center;
+}
+
+/* HEADER */
+header {
+    padding: 15px;
+    background: white;
+    border-bottom: 1px solid #e2e8f0;
+    font-weight: 700;
+    font-size: 22px;
+}
+
+/* SECTION */
+.section {
+    padding: 40px 20px;
+}
+
+h2 {
+    margin-bottom: 20px;
+}
+
+/* BUTTON GRID */
+.grid {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+/* CARD BUTTON */
+.card {
+    background: white;
+    padding: 20px 30px;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    cursor: pointer;
+    transition: 0.3s;
+    font-weight: 500;
+}
+
+.card:hover {
+    background: #ff5a36;
+    color: white;
+}
+
+/* HIDDEN */
+.hidden {
+    display: none;
+}
+
+/* BACK BUTTON */
+.back-btn {
+    margin-bottom: 20px;
+    padding: 8px 16px;
+    background: #ff5a36;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* DOWNLOAD */
+.download {
+    display: block;
+    margin-top: 10px;
+    padding: 6px;
+    background: #0f172a;
+    color: white;
+    border-radius: 5px;
+    text-decoration: none;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>ANSHUNIRA Notes</header>
+
+<!-- CLASS SECTION -->
+<div class="section" id="classSection">
+    <h2>Select Class</h2>
+    <div class="grid">
+        <div class="card" onclick="showSubjects('Class 9')">Class 9</div>
+        <div class="card" onclick="showSubjects('Class 10')">Class 10</div>
+    </div>
+</div>
+
+<!-- SUBJECT SECTION -->
+<div class="section hidden" id="subjectSection">
+    <button class="back-btn" onclick="goBack()">⬅ Back</button>
+    <h2 id="classTitle"></h2>
+
+    <div class="grid">
+        <div class="card" onclick="showChapters('Physics')">Physics</div>
+        <div class="card" onclick="showChapters('Chemistry')">Chemistry</div>
+        <div class="card" onclick="showChapters('Biology')">Biology</div>
+    </div>
+</div>
+
+<!-- CHAPTER SECTION -->
+<div class="section hidden" id="chapterSection">
+    <button class="back-btn" onclick="goBackSubjects()">⬅ Back</button>
+    <h2 id="subjectTitle"></h2>
+
+    <div class="grid" id="chapters"></div>
+</div>
+
+<script>
+
+let currentClass = "";
+
+// SHOW SUBJECTS
+function showSubjects(className) {
+    currentClass = className;
+    document.getElementById("classSection").classList.add("hidden");
+    document.getElementById("subjectSection").classList.remove("hidden");
+    document.getElementById("classTitle").innerText = className;
+}
+
+// SHOW CHAPTERS
+function showChapters(subject) {
+    document.getElementById("subjectSection").classList.add("hidden");
+    document.getElementById("chapterSection").classList.remove("hidden");
+    document.getElementById("subjectTitle").innerText = currentClass + " - " + subject;
+
+    let chapterHTML = "";
+
+    for (let i = 1; i <= 6; i++) {
+        chapterHTML += `
+        <div class="card">
+            Chapter ${i}
+            <a href="#" class="download">Download</a>
+        </div>
+        `;
+    }
+
+    document.getElementById("chapters").innerHTML = chapterHTML;
+}
+
+// BACK
+function goBack() {
+    document.getElementById("subjectSection").classList.add("hidden");
+    document.getElementById("classSection").classList.remove("hidden");
+}
+
+function goBackSubjects() {
+    document.getElementById("chapterSection").classList.add("hidden");
+    document.getElementById("subjectSection").classList.remove("hidden");
+}
+
+</script>
+
+</body>
+</html>
